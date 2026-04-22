@@ -1,10 +1,13 @@
 package ru.netology
 
 fun main() {
-    val commission = 0.75   // комиссия за перевод 0.75%
+    val commissionPercent = 0.75   // комиссия за перевод 0.75%
     val commissionMin = 35  // минимальная комиссия 35 руб.
-    val amount = 85         // сумма перевода
-
-    val totalCommission = if (amount > commissionMin) (amount * commission).toInt() else commissionMin
-    println("${totalCommission / 100F} руб.")
+    //val amount = 85
+    val amount = 85_000_125         // сумма перевода
+    var totalCommission = String.format("%.0f", amount / 100 * commissionPercent).toInt()
+    if (totalCommission < commissionMin) {
+        totalCommission = commissionMin
+    }
+    println("Комиссия составит: $totalCommission руб.")   // Комиссия составит: 637501 руб.
 }
